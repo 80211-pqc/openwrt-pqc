@@ -5,15 +5,16 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=hostapd
-PKG_VERSION:=2025.08.26
+PKG_VERSION:=2026.08.26
 PKG_RELEASE:=1
 
-#--로컬에서 코드를 가져오기 위해 주석처리--#
-#PKG_SOURCE_URL:=https://w1.fi/hostap.git
-#PKG_SOURCE_PROTO:=git
-#PKG_SOURCE_DATE:=2025-08-26
-#PKG_SOURCE_VERSION:=ca266cc24d8705eb1a2a0857ad326e48b1408b20
-#PKG_MIRROR_HASH:=59ac677093f524ff98588abd9f33805a336a6e929d6814222f0d784c854f2343
+# hostap-pqc (80211-PQC) 원격 레포에서 소스를 가져옴
+PKG_SOURCE_URL:=https://github.com/80211-PQC/hostap-pqc.git
+PKG_SOURCE_PROTO:=git
+PKG_SOURCE_DATE:=2026-08-26
+PKG_SOURCE_VERSION:=20dbc37f960071c0b543dbefeb4f7ccba093706e
+# TODO: 빌드 후 실제 mirror hash로 교체
+PKG_MIRROR_HASH:=skip
 
 PKG_MAINTAINER:=Felix Fietkau <nbd@nbd.name>
 PKG_LICENSE:=BSD-3-Clause
