@@ -7,7 +7,7 @@ PKG_RELEASE:=1
 PKG_VERSION:=1.0.0
 
 PKG_SOURCE_PROTO:=git
-PKG_SOURCE_URL:=https://github.com/80211-pqc/openwrt-pqc.git
+PKG_SOURCE_URL:=https://github.com/80211-pqc/liboqs-80211.git
 PKG_SOURCE_VERSION:=main
 PKG_MIRROR_HASH:=skip
 
