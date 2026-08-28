@@ -3,8 +3,8 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=liboqs
-PKG_RELEASE:=kyber-opt
 PKG_VERSION:=0.15.0
+PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
 PKG_SOURCE_URL:=https://github.com/80211-pqc/liboqs-80211.git
