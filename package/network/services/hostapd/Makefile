@@ -610,7 +610,7 @@ endif
 define Build/Prepare
 	mkdir -p $(PKG_BUILD_DIR)
 	rm -rf $(PKG_BUILD_DIR)/*
-	rsync -av --exclude '.git' $(TOPDIR)/../hostap/ $(PKG_BUILD_DIR)/
+	rsync -av --exclude '.git' $(TOPDIR)/../hostap-pqc/ $(PKG_BUILD_DIR)/
 
 	cp -fpR ./src/* $(PKG_BUILD_DIR)/ 2>/dev/null || :
 
