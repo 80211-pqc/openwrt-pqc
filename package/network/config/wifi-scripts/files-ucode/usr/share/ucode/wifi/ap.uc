@@ -1,4 +1,5 @@
 'use strict';
+// Modified by 80211-PQC, 2026
 
 import * as libuci from 'uci';
 import { md5 } from 'digest';
@@ -109,7 +110,9 @@ function iface_auth_type(config, band) {
 	// [Standard Extension Draft] add PQC Key Mgmt mapper
 	if (config.auth_type in [ 'sae', 'psk-sae', 'psk-sae-compat', 'sae-pqc-512', 'sae-pqc-768' ]) {
 		config.sae_require_mfp = 1;
-		set_default(config, 'sae_groups', '19 20 21');
+		// hostapd selects the SAE group of each WPA3-PQC profile
+		if (!(config.auth_type in [ 'sae-pqc-512', 'sae-pqc-768' ]))
+			set_default(config, 'sae_groups', '19 20 21');
 		if (!config.ppsk) {
 			if (band == '6g')
 				set_default(config, 'sae_pwe', 1);
@@ -442,8 +445,10 @@ function iface_mfp(config) {
 	}
 
 	// [Standard Extension Draft] add PQC Key Mgmt mapper
-	if (config.auth_type in [ 'sae-pqc-512', 'sae-pqc-768' ])
+	if (config.auth_type == 'sae-pqc-768')
 		config.group_mgmt_cipher = 'BIP-GMAC-256';
+	else if (config.auth_type == 'sae-pqc-512')
+		config.group_mgmt_cipher = 'AES-128-CMAC';
 	else
 		config.group_mgmt_cipher = config.ieee80211w_mgmt_cipher ?? default_group_mgmt_cipher(config);
 
