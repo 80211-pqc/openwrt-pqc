@@ -112,6 +112,10 @@ make -j$(nproc)
 - 구체적인 빌드 옵션과 주입 방식은 아래 파일에서 확인할 수 있습니다.
   - `package/network/services/hostapd/Makefile`
 
+무선 설정(`/etc/config/wireless`)에서는 `wifi-iface`의 `encryption` 값을 `sae-pqc-512` 또는
+`sae-pqc-768`로 지정합니다. AP와 STA에 같은 값을 사용하며, 암호 스위트와 802.11w는 프로파일에 맞춰
+자동으로 정해집니다.
+
 > ℹ️ 빌드 옵션은 개발 진행에 따라 변경될 수 있습니다. 최신 내용은 항상 위 파일을 직접 확인해 주세요.
 
 ## 릴리스

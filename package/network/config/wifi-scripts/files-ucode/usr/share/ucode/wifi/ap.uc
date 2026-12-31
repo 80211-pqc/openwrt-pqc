@@ -1,4 +1,5 @@
 'use strict';
+// Modified by 80211-PQC, 2026
 
 import * as libuci from 'uci';
 import { md5 } from 'digest';
@@ -402,8 +403,10 @@ function iface_mfp(config) {
 		return;
 	}
   // [Standard Extension Draft] add PQC Key Mgmt mapper
-	if (config.auth_type in ['eap192', 'sae-pqc-512', 'sae-pqc-768'])
+	if (config.auth_type in ['eap192', 'sae-pqc-768'])
 		config.group_mgmt_cipher = 'BIP-GMAC-256';
+	else if (config.auth_type == 'sae-pqc-512')
+		config.group_mgmt_cipher = 'AES-128-CMAC';
 	else
 		config.group_mgmt_cipher = config.ieee80211w_mgmt_cipher ?? 'AES-128-CMAC';
 

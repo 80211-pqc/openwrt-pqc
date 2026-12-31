@@ -1,4 +1,5 @@
 'use strict';
+// Modified by 80211-PQC, 2026
 
 import {
 	append, append_raw, append_vars, network_append, network_append_raw, network_append_vars,
@@ -169,6 +170,15 @@ function setup_sta(data, config) {
 	if (config.wpa_pairwise == 'GCMP') {
 		config.pairwise = 'GCMP';
 		config.group = 'GCMP';
+	}
+
+	// The BSS uses CCMP as the group cipher if it has other AKMs as well
+	if (config.auth_type == 'sae-pqc-512') {
+		config.pairwise = 'CCMP';
+		config.group = 'CCMP';
+	} else if (config.auth_type == 'sae-pqc-768') {
+		config.pairwise = 'GCMP-256';
+		config.group = 'GCMP-256 CCMP';
 	}
 
 	config.key_mgmt ??= 'NONE';

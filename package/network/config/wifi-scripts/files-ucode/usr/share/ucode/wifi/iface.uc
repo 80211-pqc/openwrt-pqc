@@ -1,4 +1,5 @@
 'use strict';
+// Modified by 80211-PQC, 2026
 
 import { append_value, log } from 'wifi.common';
 import * as fs from 'fs';
@@ -128,6 +129,11 @@ export function parse_encryption(config, dev_config) {
 		break;
 	}
 
+	// The WPA3-PQC AKMs have a fixed pairwise cipher
+	if (config.auth_type == 'sae-pqc-512')
+		config.wpa_pairwise = 'CCMP';
+	else if (config.auth_type == 'sae-pqc-768')
+		config.wpa_pairwise = 'GCMP-256';
 };
 
 export function wpa_key_mgmt(config) {
