@@ -3,7 +3,7 @@
 include $(TOPDIR)/rules.mk
 
 PKG_NAME:=liboqs
-PKG_VERSION:=0.15.0
+PKG_VERSION:=0.17.0
 PKG_RELEASE:=1
 
 PKG_SOURCE_PROTO:=git
@@ -19,14 +19,13 @@ CMAKE_SOURCE_SUBDIR:=
 define Package/liboqs
   SECTION:=libs
   CATEGORY:=Libraries
-  TITLE:=liboqs - Kyber-768 matacc/neon Optimized
+  TITLE:=liboqs - ML-KEM-512 and ML-KEM-768
   DEPENDS:=+libopenssl
 endef
 
 
 CMAKE_OPTIONS += \
-	-DOQS_MINIMAL_BUILD="KEM_kyber_768" \
-	-DOQS_ENABLE_KEM_kyber_768_matacc=ON \
+	-DOQS_MINIMAL_BUILD="KEM_ml_kem_512;KEM_ml_kem_768" \
 	-DBUILD_SHARED_LIBS=OFF \
 	-DOQS_USE_OPENSSL=ON \
 	-DOQS_BUILD_ONLY_LIB=ON
