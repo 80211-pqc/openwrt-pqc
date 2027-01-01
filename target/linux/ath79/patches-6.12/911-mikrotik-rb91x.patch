@@ -1,4 +1,6 @@
+From 7b8931678c36c8d8c333b446258a653b1358bf70 Mon Sep 17 00:00:00 2001
 From: Denis Kalashnikov <denis281089@gmail.com>
+Date: Thu, 27 May 2021 11:16:44 +0300
 Subject: [PATCH] ath79: add support for reset key on MikroTik RB912UAG-2HPnD
 
 On MikroTik RB91x board series a reset key shares SoC gpio
@@ -55,7 +57,7 @@ Tested-by: Koen Vandeputte <koen.vandeputte@ncentric.com>
  	depends on ARCH_RENESAS || COMPILE_TEST
 --- a/drivers/gpio/Makefile
 +++ b/drivers/gpio/Makefile
-@@ -84,6 +84,7 @@ obj-$(CONFIG_GPIO_IXP4XX)		+= gpio-ixp4x
+@@ -85,6 +85,7 @@ obj-$(CONFIG_GPIO_IXP4XX)		+= gpio-ixp4x
  obj-$(CONFIG_GPIO_JANZ_TTL)		+= gpio-janz-ttl.o
  obj-$(CONFIG_GPIO_KEMPLD)		+= gpio-kempld.o
  obj-$(CONFIG_GPIO_LATCH)		+= gpio-latch.o
@@ -63,7 +65,7 @@ Tested-by: Koen Vandeputte <koen.vandeputte@ncentric.com>
  obj-$(CONFIG_GPIO_LJCA) 		+= gpio-ljca.o
  obj-$(CONFIG_GPIO_LOGICVC)		+= gpio-logicvc.o
  obj-$(CONFIG_GPIO_LOONGSON1)		+= gpio-loongson1.o
-@@ -137,6 +138,7 @@ obj-$(CONFIG_GPIO_PMIC_EIC_SPRD)	+= gpio
+@@ -138,6 +139,7 @@ obj-$(CONFIG_GPIO_PMIC_EIC_SPRD)	+= gpio
  obj-$(CONFIG_GPIO_PXA)			+= gpio-pxa.o
  obj-$(CONFIG_GPIO_RASPBERRYPI_EXP)	+= gpio-raspberrypi-exp.o
  obj-$(CONFIG_GPIO_RB4XX)		+= gpio-rb4xx.o
@@ -73,7 +75,7 @@ Tested-by: Koen Vandeputte <koen.vandeputte@ncentric.com>
  obj-$(CONFIG_GPIO_RDA)			+= gpio-rda.o
 --- a/drivers/mtd/nand/raw/Kconfig
 +++ b/drivers/mtd/nand/raw/Kconfig
-@@ -563,4 +563,10 @@ config MTD_NAND_RB4XX
+@@ -564,4 +564,10 @@ config MTD_NAND_RB4XX
  	  Enables support for the NAND flash chip on Mikrotik Routerboard
  	  RB4xx series.
  
