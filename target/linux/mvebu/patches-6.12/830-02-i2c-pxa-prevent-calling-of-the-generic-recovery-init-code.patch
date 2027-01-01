@@ -1,4 +1,4 @@
-From patchwork Sun May 11 13:31:06 2025
+From dfacae304915bcd316ac2d8c69bfe3f15749f5fa Mon Sep 17 00:00:00 2001
 Content-Type: text/plain; charset="utf-8"
 MIME-Version: 1.0
 Content-Transfer-Encoding: 7bit
@@ -201,7 +201,7 @@ Signed-off-by: Imre Kaloz <kaloz@openwrt.org>
 
 --- a/drivers/i2c/busses/i2c-pxa.c
 +++ b/drivers/i2c/busses/i2c-pxa.c
-@@ -1330,6 +1330,12 @@ static void i2c_pxa_unprepare_recovery(s
+@@ -1336,6 +1336,12 @@ static void i2c_pxa_unprepare_recovery(s
  	i2c_pxa_enable(i2c);
  }
  
@@ -214,7 +214,7 @@ Signed-off-by: Imre Kaloz <kaloz@openwrt.org>
  static int i2c_pxa_init_recovery(struct pxa_i2c *i2c)
  {
  	struct i2c_bus_recovery_info *bri = &i2c->recovery;
-@@ -1398,6 +1404,7 @@ static int i2c_pxa_init_recovery(struct
+@@ -1404,6 +1410,7 @@ static int i2c_pxa_init_recovery(struct
  		return 0;
  	}
  
